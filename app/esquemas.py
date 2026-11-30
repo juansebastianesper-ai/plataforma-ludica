@@ -1,10 +1,20 @@
-"""Esquemas de Pydantic que validan el cuerpo de la API de actividades."""
+"""Esquemas de Pydantic que validan el cuerpo de las APIs."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
 
 Titulo = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
+
+AVATARES_OFICIALES: tuple[str, ...] = (
+    "colibri",
+    "tortuga",
+    "delfin",
+    "jaguar",
+    "buho",
+    "rana",
+)
+AvatarOficial = Literal["colibri", "tortuga", "delfin", "jaguar", "buho", "rana"]
 
 
 class PreguntaCrear(BaseModel):
@@ -61,3 +71,27 @@ class ActividadRespuesta(BaseModel):
     descripcion: str
     orden: int
     preguntas: list[PreguntaRespuesta]
+
+
+class NinoRespuesta(BaseModel):
+    """Datos públicos del niño devueltos por la API."""
+
+    id: int
+    alias: str
+    avatar: str
+
+
+class IngresoNino(BaseModel):
+    """Datos enviados por el niño para iniciar sesión en una clase."""
+
+    codigo: str = Field(min_length=1)
+    nino_id: int
+    avatar: AvatarOficial
+
+    @field_validator("codigo", mode="after")
+    @classmethod
+    def normalizar_codigo(cls, valor: str) -> str:
+        codigo = valor.strip().upper()
+        if not codigo:
+            raise ValueError("El código de la clase no puede estar vacío")
+        return codigo
