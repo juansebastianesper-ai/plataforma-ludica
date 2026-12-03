@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Request, status
 
 from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios.docentes import autenticar
+from app.servicios.reporte import reporte
 
 router = APIRouter(tags=["Docente"])
 
@@ -26,3 +27,13 @@ def ingresar_docente(
 @router.post("/api/docente/salida", status_code=status.HTTP_204_NO_CONTENT)
 def salir_docente(request: Request, docente: DocenteDep) -> None:
     request.session.pop("docente_id", None)
+
+
+@router.get("/api/reporte")
+def api_reporte(
+    docente: DocenteDep,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> list[dict]:
+    """Devuelve el reporte de progreso para el docente."""
+    return reporte(sesion, alias)

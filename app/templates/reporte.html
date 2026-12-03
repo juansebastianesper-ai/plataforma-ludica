@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado-nino">
+    <div>
+      <h1>Reporte de progreso</h1>
+      <p class="subtitulo">Resumen de los niños del curso.</p>
+    </div>
+    <form method="post" action="/docente/salir">
+      <button type="submit" class="boton">Salir</button>
+    </form>
+  </header>
+
+  <form method="get" action="/docente/reporte" class="lista-actividades">
+    <label for="alias">Buscar por alias</label>
+    <input id="alias" name="alias" value="{{ alias }}" type="search">
+    <button type="submit" class="boton boton-principal">Buscar</button>
+  </form>
+
+  <section class="lista-actividades">
+    {% for fila in filas %}
+    <article class="tarjeta tarjeta-actividad">
+      <div class="perfil-nino">
+        <img class="avatar-img" src="/static/avatares/{{ fila.avatar }}.svg" alt="Avatar">
+        <div>
+          <h2>{{ fila.alias }}</h2>
+          <p>{{ fila.intentos }} intentos</p>
+          <p>{{ fila.actividades_completadas }} actividades completadas</p>
+          <p>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }} minutos</p>
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <section class="tarjeta">
+      <p>No se encontraron niños.</p>
+    </section>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

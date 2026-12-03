@@ -15,6 +15,7 @@ from app.servicios import actividades as servicio_actividades
 from app.servicios import ninos as servicio_ninos
 from app.servicios.docentes import autenticar
 from app.servicios.mecanica import niveles_abiertos
+from app.servicios.reporte import reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -215,6 +216,36 @@ def pagina_jugar_actividad(request: Request, actividad_id: int, sesion: SesionDe
 def salir_nino(request: Request):
     request.session.pop("nino_id", None)
     return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse)
+def pagina_reporte(
+    request: Request,
+    sesion: SesionDep,
+    alias: str | None = None,
+):
+    if request.session.get("docente_id") is None:
+        return RedirectResponse(
+            url="/docente/ingreso",
+            status_code=status.HTTP_303_SEE_OTHER,
+        )
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {
+            "filas": reporte(sesion, alias),
+            "alias": alias or "",
+        },
+    )
+
+
+@router.post("/docente/salir")
+def salir_docente(request: Request):
+    request.session.pop("docente_id", None)
+    return RedirectResponse(
+        url="/docente/ingreso",
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
 
 
 @router.get("/sw.js")
