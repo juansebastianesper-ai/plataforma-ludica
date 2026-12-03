@@ -13,6 +13,8 @@ from app.modelos import Actividad, Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import ninos as servicio_ninos
+from app.servicios.docentes import autenticar
+from app.servicios.mecanica import niveles_abiertos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -58,6 +60,34 @@ def pagina_entrar(request: Request):
         "entrar.html",
         {"codigo": "", "error": None},
     )
+
+
+@router.get("/docente/ingreso", response_class=HTMLResponse)
+def pagina_ingreso_docente(request: Request):
+    return plantillas.TemplateResponse(
+        request,
+        "docente_ingreso.html",
+        {"error": None},
+    )
+
+
+@router.post("/docente/ingreso", response_class=HTMLResponse)
+def procesar_ingreso_docente(
+    request: Request,
+    sesion: SesionDep,
+    usuario: Annotated[str, Form()],
+    contrasena: Annotated[str, Form()],
+):
+    docente = autenticar(sesion, usuario, contrasena)
+    if docente is None:
+        return plantillas.TemplateResponse(
+            request,
+            "docente_ingreso.html",
+            {"error": "Usuario o contraseña incorrectos."},
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+    request.session["docente_id"] = docente.id
+    return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.post("/entrar", response_class=HTMLResponse)
@@ -149,12 +179,14 @@ def pagina_juego(request: Request, sesion: SesionDep):
     if nino is None:
         return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
     actividades = servicio_actividades.listar_actividades(sesion)
+    niveles = set(niveles_abiertos(sesion, nino.id))
     return plantillas.TemplateResponse(
         request,
         "juego.html",
         {
             "nino": nino,
             "actividades": actividades,
+            "niveles_abiertos": niveles,
         },
     )
 
@@ -167,6 +199,8 @@ def pagina_jugar_actividad(request: Request, actividad_id: int, sesion: SesionDe
     actividad = sesion.get(Actividad, actividad_id)
     if actividad is None:
         raise HTTPException(status_code=404, detail="Actividad no encontrada")
+    if actividad.orden not in set(niveles_abiertos(sesion, nino.id)):
+        return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
     return plantillas.TemplateResponse(
         request,
         "jugar.html",

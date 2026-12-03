@@ -31,7 +31,11 @@
         <p>{{ actividad.descripcion }}</p>
         {% endif %}
       </div>
+      {% if actividad.orden in niveles_abiertos %}
       <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+      {% else %}
+      <span class="boton" aria-disabled="true">Nivel cerrado</span>
+      {% endif %}
     </article>
     {% else %}
     <section class="tarjeta">

@@ -11,8 +11,15 @@ from app.esquemas import (
 )
 from app.rutas.dependencias import NinoDep, SesionDep
 from app.servicios import juego as servicio_juego
+from app.servicios.mecanica import progreso
 
 router = APIRouter(tags=["Juego"])
+
+
+@router.get("/api/progreso")
+def obtener_progreso(nino: NinoDep, sesion: SesionDep) -> dict:
+    """Devuelve los niveles abiertos para el niño autenticado."""
+    return progreso(sesion, nino.id)
 
 
 @router.get("/api/actividades/{actividad_id}/jugar", response_model=ActividadJuegoRespuesta)

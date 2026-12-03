@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ingreso del docente{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <section class="tarjeta">
+    <h1>Ingreso del docente</h1>
+    {% if error %}
+    <p class="aviso aviso-error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/docente/ingreso">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" required>
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" required>
+      <button class="boton boton-principal" type="submit">Ingresar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

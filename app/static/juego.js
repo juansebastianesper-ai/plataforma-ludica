@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!zona) return;
 
   const actividadId = Number(zona.dataset.actividadId);
+  const nivelActual = Number(zona.dataset.nivelActual || 0);
   let preguntas = [];
   let indiceActual = 0;
   let aciertos = 0;
@@ -147,6 +148,21 @@ document.addEventListener("DOMContentLoaded", () => {
       resumen.className = "aviso aviso-exito";
       resumen.textContent = `Lograste ${intento.aciertos} de ${intento.total} aciertos (${intento.porcentaje} %) en ${duracionSegundos} s.`;
       zona.appendChild(resumen);
+
+      try {
+        const progresoRespuesta = await fetch("/api/progreso");
+        if (progresoRespuesta.ok) {
+          const progreso = await progresoRespuesta.json();
+          if (nivelActual > 0 && progreso.niveles_abiertos.includes(nivelActual + 1)) {
+            const desbloqueo = document.createElement("p");
+            desbloqueo.className = "aviso aviso-exito";
+            desbloqueo.textContent = `¡Se abrió el nivel siguiente ${nivelActual + 1}!`;
+            zona.appendChild(desbloqueo);
+          }
+        }
+      } catch {
+        // El progreso ya se calcula en el servidor.
+      }
 
       const acciones = document.createElement("div");
       acciones.className = "enlaces";

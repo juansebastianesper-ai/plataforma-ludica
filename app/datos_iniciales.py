@@ -1,8 +1,11 @@
 """Contenido ficticio del curso cargado al iniciar la aplicación."""
 
+import os
+
 from sqlmodel import Session, select
 
 from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 CODIGO_CLASE = "ROBOT7"
 
@@ -160,6 +163,9 @@ ACTIVIDADES = [
 
 def cargar_datos_iniciales(sesion: Session) -> None:
     """Carga la clase, los niños y las actividades si la base está vacía."""
+    contrasena_docente = os.getenv("DOCENTE_CONTRASENA")
+    if contrasena_docente:
+        crear_docente(sesion, "docente", contrasena_docente)
     if sesion.exec(select(Clase)).first() is not None:
         return
 
