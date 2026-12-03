@@ -4,13 +4,9 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-Repositorio publicado en GitHub y aplicación desplegada en https://plataforma-ludica.onrender.com.
-En la rama `taller-8/actividades` están terminados el Taller 8: especificación con seis historias,
-modelo de datos de cinco entidades, API CRUD de actividades con sus pruebas de aceptación y carga
-inicial de 3 actividades y 15 preguntas de Lógica y programación. `python -m pytest -v` pasa 21
-pruebas y `ruff check .` responde `All checks passed!`. La rama está publicada en
-`origin/taller-8/actividades`; faltan el pull request, la fusión, la etiqueta `taller-8`, la
-verificación en Render y el PDF de evidencias.
+Versión 1.0.0 integrada en `main` y publicada en https://plataforma-ludica.onrender.com.
+El Taller 9 incluye entrada del niño, juego con registros de intentos, mecánica Niveles,
+acceso protegido del docente y reporte de progreso. La suite completa pasa y Ruff no reporta errores.
 
 ## Decisiones
 
@@ -23,10 +19,9 @@ verificación en Render y el PDF de evidencias.
 | 2026-11-25 | Copiar solo `respuestas-cliente-niveles.md` como `specs/respuestas-cliente.md` | La guía y LEEME.md indican copiar únicamente la mecánica asignada |
 | 2026-11-25 | Autorizar al agente a hacer commit y push en este taller | El desarrollador lo confirmó al resolver el conflicto con AGENTS.md |
 | 2026-11-25 | No instalar `gh` ni nuevas dependencias | Las evidencias de GitHub y Render las captura el desarrollador |
+| 2026-12-03 | Publicar el MVP como versión 1.0.0 | Completar las seis historias y el recorrido de aceptación del Taller 9 |
 
 ## Siguiente paso
 
-Crear el pull request de `taller-8/actividades` a `main`, verificar el CI, fusionarlo, crear la
-etiqueta `taller-8`, comprobar `/api/actividades` en Render y ensamblar
-`entregas/EsperJuanSebastianTaller8.pdf` con las diez evidencias. Siguiente taller: entrada del
-niño, pantalla de juego y regla de la mecánica de Niveles.
+Verificar el despliegue de la versión 1.0.0, publicar la etiqueta `v1.0`, capturar las evidencias
+de las seis historias y entregar el PDF final del Taller 9.

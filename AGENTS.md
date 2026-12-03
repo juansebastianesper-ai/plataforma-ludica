@@ -62,4 +62,6 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
   archivo temporal fuera del repositorio antes de planear el trabajo.
 - Antes de crear una rama con el árbol sucio, preservar los cambios pendientes en un stash y
   decidir la base de la rama con el desarrollador, para no mezclar talleres distintos.
+- Guardar horas de Colombia sin zona horaria en SQLite declarando la fecha con
+  `sa_column=Column(DateTime, nullable=False)` para evitar errores de SQLModel.
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.

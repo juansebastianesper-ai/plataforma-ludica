@@ -91,3 +91,71 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 
 **Resultado:** se implementaron `app/servicios/fechas.py`, `app/servicios/juego.py`, `app/rutas/juego.py`, `app/static/juego.js`, las plantillas `juego.html` y `jugar.html`, y el ajuste de `Intento.fecha` con `sa_column=Column(DateTime, nullable=False)`. Las 46 pruebas pasaron en verde y `ruff check .` aprobó sin advertencias.
+
+## Actividad 3. Regla de la mecánica
+
+**Objetivo:** aplicar el recorrido de Niveles y abrir el nivel siguiente al alcanzar 80 %.
+
+**Herramienta y modelo:** Antigravity / Copilot con Gemini.
+
+**Prompt:**
+
+```
+Implementa app/servicios/mecanica.py con UMBRAL_DESBLOQUEO = 80,
+niveles_abiertos(sesion, nino_id), al_registrar_intento(sesion, nino_id) y
+progreso(sesion, nino_id). El nivel con menor orden siempre está abierto.
+El mejor intento de cada actividad abre la siguiente sin volver a cerrar niveles.
+Expone GET /api/progreso y muestra enlaces solo para niveles abiertos.
+```
+
+**Resultado:** la mecánica Niveles quedó implementada y las pruebas de progreso pasaron en verde.
+
+## Actividad 4. Acceso del docente
+
+**Objetivo:** proteger la gestión de actividades mediante una cuenta docente autenticada.
+
+**Herramienta y modelo:** Antigravity / Copilot con Gemini.
+
+**Prompt:**
+
+```
+Implementa Docente, hashes PBKDF2 con 600000 iteraciones y funciones crear_docente
+y autenticar. Agrega ingreso y salida por API y página, protege POST, PUT y DELETE
+de /api/actividades y conserva GET público. Crea el docente inicial desde la variable
+de entorno DOCENTE_CONTRASENA sin escribir la contraseña en archivos.
+```
+
+**Resultado:** el modelo, los servicios de seguridad y las rutas protegidas quedaron implementados.
+
+## Actividad 5. Reporte de progreso
+
+**Objetivo:** mostrar a la persona docente los intentos y el tiempo de juego de cada niño.
+
+**Herramienta y modelo:** Antigravity / Copilot con Gemini.
+
+**Prompt:**
+
+```
+Implementa app/servicios/reporte.py con una fila por niño, conteo de intentos,
+actividades completadas sin repetir y suma de duración. Agrega GET /api/reporte,
+GET /docente/reporte, filtro por alias y una plantilla con tiempo en minutos.
+Protege el acceso con la sesión del docente.
+```
+
+**Resultado:** el reporte por niño, el filtro y la salida de sesión quedaron implementados.
+
+## Actividad 6. Versión 1.0
+
+**Objetivo:** documentar y publicar la versión estable del producto mínimo viable.
+
+**Herramienta y modelo:** Antigravity / Copilot con Gemini.
+
+**Prompt:**
+
+```
+Actualiza README.md con las ocho secciones definidas, establece VERSION = "1.0.0",
+completa STATE.md y agrega una lección real a AGENTS.md. Verifica todas las historias
+en Render y prepara la etiqueta v1.0 sin incluir contraseñas en la documentación.
+```
+
+**Resultado:** la documentación y el estado de la versión 1.0 quedaron preparados para integración.

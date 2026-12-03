@@ -1,47 +1,49 @@
-# Plataforma lúdica de cursos para niños
+# Descripción
 
-Prototipo de una plataforma web lúdica de cursos para niños, desarrollado con FastAPI.
+Plataforma web lúdica para el curso Lógica y programación, organizada mediante la mecánica Niveles.
 
-- **Aprendiz:** Juan Sebastian Esper Martinez
-- **Curso y mecánica:** Lógica y programación — Niveles
-- **Aplicación publicada:** https://plataforma-ludica.onrender.com
+# Funcionalidades
 
-## Ejecutar en su equipo
+- H1: el docente crea, consulta, actualiza y elimina actividades protegidas.
+- H2: la aplicación carga una clase, niños y actividades iniciales sin duplicados.
+- H3: el niño ingresa con código de clase, alias y avatar.
+- H4: el niño responde preguntas y recibe retroalimentación inmediata.
+- H5: los niveles se abren al alcanzar 80 % y no vuelven a cerrarse.
+- H6: el docente consulta intentos, actividades completadas y tiempo de juego.
 
-En Windows:
+# Requisitos
 
-```bash
+- Python 3.11 o superior.
+- Dependencias de `requirements.txt` y `requirements-dev.txt`.
+- Navegador compatible con PWA.
+
+# Ejecución local
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
+$env:DOCENTE_CONTRASENA = "[contraseña del docente]"
 uvicorn app.main:app --reload
 ```
 
-En Linux o macOS, cree el entorno con `python3 -m venv .venv` y actívelo con `source .venv/bin/activate`.
+# Pruebas
 
-Abra http://127.0.0.1:8000 en el navegador. La documentación de la API está en http://127.0.0.1:8000/docs.
-
-## Verificar
-
-```bash
-pytest -v
+```powershell
+python -m pytest -v
 ruff check .
 ```
 
-## Estructura
+# Despliegue
 
-| Carpeta o archivo | Contenido |
-| --- | --- |
-| `app/` | Aplicación FastAPI: rutas, servicios, modelos, plantillas y archivos estáticos |
-| `app/proyecto.py` | Datos de identificación del proyecto |
-| `tests/` | Pruebas automatizadas |
-| `specs/` | Especificación, flujo de usuario, plan técnico, tareas y decisiones |
-| `prompts/` | Prompts versionados |
-| `entregas/` | Respuestas semanales; `entregar.py` genera el PDF |
-| `AGENTS.md` | Contexto del proyecto para los agentes de IA |
-| `STATE.md` | Estado, decisiones y siguiente paso |
-| `render.yaml` | Configuración del despliegue en Render |
+El despliegue se configura en Render con `render.yaml` y se publica desde la rama `main`.
 
-## Licencia
+# Dirección pública
 
-MIT. Consulte el archivo LICENSE.
+https://plataforma-ludica.onrender.com
+
+# Limitaciones conocidas
+
+- SQLite es temporal en el plan gratuito de Render y puede borrarse al desplegar o tras inactividad, eliminando intentos mientras el contenido inicial y el docente se recrean.
+- `GET /api/actividades` es público y devuelve las respuestas correctas de las preguntas.
+- Los aciertos se reciben desde el navegador y deben validarse en el servidor.
