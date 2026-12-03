@@ -143,3 +143,39 @@ h1 {
   text-align: center;
 }
 .avatar-img { width: 56px; height: 56px; }
+
+.encabezado-nino {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+.perfil-nino { display: flex; align-items: center; gap: 14px; }
+.perfil-texto h1 { font-size: 1.4rem; }
+.perfil-texto .subtitulo { margin: 4px 0 0; }
+
+.lista-actividades { display: grid; gap: 16px; text-align: left; }
+.tarjeta-actividad {
+  display: grid;
+  gap: 12px;
+}
+.actividad-info h2 { margin: 6px 0; font-size: 1.2rem; color: var(--morado); }
+.actividad-info p { margin: 0; color: #544969; }
+.etiqueta-nivel {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--morado);
+  background: #ede6ff;
+  border-radius: 999px;
+}
+
+.enunciado-pregunta { margin: 0 0 16px; font-size: 1.25rem; color: var(--texto); }
+.boton-opcion { text-align: left; }
+.boton-opcion:disabled { opacity: 0.85; cursor: default; }
+.opcion-correcta { background: #d1fae5; border-color: var(--turquesa); }
+.opcion-incorrecta { background: #ffe3e3; border-color: var(--coral); }
+.retroalimentacion { margin-top: 18px; display: grid; gap: 12px; }
