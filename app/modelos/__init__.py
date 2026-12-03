@@ -6,8 +6,10 @@ llevan tildes ni ñ, por eso la entidad se llama ``Nino``.
 
 from datetime import datetime
 
-from sqlalchemy import JSON, Column, String
+from sqlalchemy import JSON, Column, DateTime, String
 from sqlmodel import Field, SQLModel
+
+from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -55,4 +57,7 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    fecha: datetime = Field(default_factory=datetime.now)
+    fecha: datetime = Field(
+        default_factory=ahora_colombia,
+        sa_column=Column(DateTime, nullable=False),
+    )
